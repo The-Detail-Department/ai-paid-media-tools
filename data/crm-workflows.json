@@ -1,0 +1,836 @@
+{
+  "meta": {
+    "version": "0.1",
+    "updatedOn": "2026-12-08",
+    "surfaceDefinition": "Actions belong only to the named evaluated route, including explicitly labelled third-party routes. Documentation reviewed, not account-tested.",
+    "defaultEvidenceBasis": "Documentation reviewed",
+    "evidenceBasisDefinition": {
+      "Documentation reviewed": "Assessment based on current official documentation, product announcements and public source repositories.",
+      "Connected": "The route was authenticated and its advertised tools or commands were inspected.",
+      "Executed": "At least one representative workflow was run against a controlled account or dataset.",
+      "Used repeatedly": "The route was used across recurring production work, within the stated boundary."
+    },
+    "setupDefinition": {
+      "Easy": "Connect a hosted service and approve access. No developer project or custom code.",
+      "Moderate": "Requires account configuration, credentials or a small amount of technical setup.",
+      "Hard": "Requires developer access, cloud or OAuth configuration, custom integration work or vendor approval.",
+      "Specialist": "Requires data engineering, infrastructure or statistical expertise beyond ordinary campaign operations."
+    },
+    "actionDefinition": {
+      "Yes": "The evaluated route directly supports the action for its core objects.",
+      "Partial": "The action exists, but important objects, fields or workflows are missing or inconsistent.",
+      "No": "The evaluated route does not support the action.",
+      "Depends": "The action is determined by connected tools, permissions or custom configuration.",
+      "N/A": "The action is not meaningful for this type of tool.",
+      "Unverified": "The vendor has not documented a dependable boundary."
+    },
+    "coverageDefinition": {
+      "End to end": "Completes nearly all of the recurring human job through the evaluated route.",
+      "Most steps": "Completes most of the recurring job with a bounded human handoff.",
+      "Some steps": "Handles useful parts of the job but leaves material work elsewhere.",
+      "Assist only": "Supplies context or one narrow output rather than completing the job.",
+      "Depends": "Coverage depends on the tools, data or permissions configured by the operator.",
+      "Specialist": "Completes a specialist modelling or engineering job rather than ordinary campaign operations."
+    },
+    "commercialDefinition": "Affiliate means a public commission-paying programme. Referral and Partner are shown separately and must not be described as affiliate programmes.",
+    "capabilityDefinition": {
+      "Yes": "The evaluated route directly supports the action for its core objects.",
+      "Partial": "The action exists, but important objects, fields or workflows are missing or inconsistent.",
+      "No": "The evaluated route does not support the action.",
+      "Depends": "The action is determined by connected tools, permissions or custom configuration.",
+      "N/A": "The action is not meaningful for this type of tool.",
+      "Unverified": "The vendor has not documented a dependable boundary."
+    },
+    "connectionTiers": {
+      "native-app": "Native AI app or plugin",
+      "hosted-mcp": "Provider-hosted MCP",
+      "self-managed": "Self-managed MCP, CLI or skills",
+      "custom-api": "Custom API integration",
+      "none-verified": "No ready route verified"
+    },
+    "reviewStatusDefinition": {
+      "current": "Current primary documentation reviewed; individual action uncertainties remain explicit.",
+      "pending": "Current route details could not be fully verified; previous verified date and grade retained."
+    }
+  },
+  "workflows": {
+    "hubspot": {
+      "surface": "Remote HubSpot MCP server",
+      "object": "Read, create and update CRM records such as contacts, companies, deals and tickets through the remote HubSpot MCP server.",
+      "setup": {
+        "level": "Easy",
+        "tier": "native-app",
+        "note": "Connect the HubSpot connector in the AI client and approve access with OAuth.",
+        "documentation": {
+          "label": "Remote HubSpot MCP server",
+          "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "No",
+        "publish": "N/A"
+      },
+      "coverage": {
+        "level": "Most steps",
+        "note": "Record hygiene, enrichment and pipeline updates can run end to end; marketing email and workflows stay in HubSpot."
+      },
+      "blocker": "With sensitive data turned on, calls, emails, meetings, notes and tasks are blocked through MCP. Marketing email and social tools are not documented on this route.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Find and update contacts, companies and deals.",
+        "Log lead status and pipeline changes after a call.",
+        "Create tickets and associate them with the right company."
+      ],
+      "actionScopes": {
+        "read": "Contacts, companies, deals, tickets, line items, products and their associations.",
+        "create": "Contacts, companies, deals, tickets, leads, line items and products, within user permissions.",
+        "modify": "The same CRM records; pipeline stage validation and conditional field logic still apply.",
+        "delete": "No record deletion is documented on this route.",
+        "publish": "Not applicable to CRM records."
+      },
+      "readSummary": "Contacts, companies, deals, tickets, line items, products and their associations.",
+      "writeSummary": "Contacts, companies, deals, tickets, leads, line items and products, within user permissions. Not applicable to CRM records.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server",
+          "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server",
+          "https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available"
+        ],
+        "note": "Official remote server, generally available; it also powers HubSpot's AI connectors."
+      }
+    },
+    "salesforce": {
+      "surface": "Salesforce Hosted MCP Servers",
+      "object": "Salesforce Hosted MCP Servers expose org data, flows, Apex actions and queries to MCP clients through a Salesforce-managed endpoint.",
+      "setup": {
+        "level": "Hard",
+        "tier": "hosted-mcp",
+        "note": "Create an external client app with the MCP OAuth scope, then connect the client to the hosted endpoint.",
+        "documentation": {
+          "label": "Salesforce Hosted MCP Servers",
+          "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/index.html"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Depends",
+        "modify": "Depends",
+        "delete": "Depends",
+        "publish": "N/A"
+      },
+      "coverage": {
+        "level": "Depends",
+        "note": "Coverage depends on which hosted servers, flows and actions the org exposes."
+      },
+      "blocker": "Requires an external client app with the MCP scope. Individual servers carry their own GA, beta or preview status.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Query accounts, opportunities and cases in natural language.",
+        "Run an exposed flow or Apex action after a sales call.",
+        "Prepare pipeline summaries from org data."
+      ],
+      "actionScopes": {
+        "read": "Org data and queries the authenticated user can see.",
+        "create": "Depends on the server enabled and the user's object permissions.",
+        "modify": "Depends on the server enabled, flows and Apex actions exposed.",
+        "delete": "Depends on the server enabled and the user's permissions.",
+        "publish": "Not applicable to CRM records."
+      },
+      "readSummary": "Org data and queries the authenticated user can see.",
+      "writeSummary": "Depends on the server enabled and the user's object permissions. Not applicable to CRM records.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/index.html",
+          "https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available",
+          "https://developer.salesforce.com/blogs/2026/05/connect-claude-with-salesforce-hosted-mcp-servers"
+        ],
+        "note": "Hosted MCP Servers announced as generally available on 29 April 2026; some individual servers remain beta or preview."
+      }
+    },
+    "zoho-crm": {
+      "surface": "Zoho CRM pre-built MCP servers",
+      "object": "Four pre-built Zoho CRM MCP servers cover read-only insights, record operations, module customisation and workflow automation.",
+      "setup": {
+        "level": "Moderate",
+        "tier": "hosted-mcp",
+        "note": "Enable the pre-built server in Zoho CRM, connect the client and complete OAuth on first use.",
+        "documentation": {
+          "label": "Zoho CRM pre-built MCP servers",
+          "url": "https://www.zoho.com/crm/developer/docs/mcp/overview.html"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "Yes",
+        "publish": "N/A"
+      },
+      "coverage": {
+        "level": "Most steps",
+        "note": "Record operations and configuration are covered; reporting dashboards stay in Zoho CRM."
+      },
+      "blocker": "The Data Operations server can create, update and delete records; choose the read-only Data Insights server when writes are not needed.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Search and update leads, contacts and deals.",
+        "Bulk-correct field values across a module.",
+        "Draft a workflow rule for review."
+      ],
+      "actionScopes": {
+        "read": "Records, modules and field schemas, including COQL queries.",
+        "create": "Records in standard and custom modules through Data Operations.",
+        "modify": "Records, plus modules, fields, layouts and workflow rules on the customisation servers.",
+        "delete": "Records through Data Operations.",
+        "publish": "Not applicable to CRM records."
+      },
+      "readSummary": "Records, modules and field schemas, including COQL queries.",
+      "writeSummary": "Records in standard and custom modules through Data Operations. Not applicable to CRM records.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://www.zoho.com/crm/developer/docs/mcp/overview.html",
+          "https://www.zoho.com/crm/developer/docs/mcp/setup/claude.html"
+        ],
+        "note": "Official pre-built servers documented without a beta label."
+      }
+    },
+    "attio": {
+      "surface": "Attio MCP",
+      "object": "Search, read, create and update people, companies, deals, notes, tasks and lists through Attio's hosted MCP server.",
+      "setup": {
+        "level": "Easy",
+        "tier": "hosted-mcp",
+        "note": "Add the hosted endpoint as a remote server and sign in with Attio.",
+        "documentation": {
+          "label": "Attio MCP",
+          "url": "https://docs.attio.com/mcp/overview"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "Partial",
+        "publish": "N/A"
+      },
+      "coverage": {
+        "level": "Most steps",
+        "note": "Daily pipeline, notes and task work is covered; billing and workspace administration stay in Attio."
+      },
+      "blocker": "Write tools ask for confirmation in most clients; merges and list changes affect shared workspace data.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Log call notes and next steps against a deal.",
+        "Create follow-up tasks for the account owner.",
+        "Clean duplicate companies with a merge."
+      ],
+      "actionScopes": {
+        "read": "Records, lists, views, notes, tasks, meetings, calls and emails.",
+        "create": "Records, notes, tasks, comments, lists and views.",
+        "modify": "Records, list entries, notes, tasks and views; records can be merged.",
+        "delete": "Tasks, comments and views; no record deletion tool is listed.",
+        "publish": "Not applicable to CRM records."
+      },
+      "readSummary": "Records, lists, views, notes, tasks, meetings, calls and emails.",
+      "writeSummary": "Records, notes, tasks, comments, lists and views. Not applicable to CRM records.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://docs.attio.com/mcp/overview"
+        ],
+        "note": "Official hosted server documented without a beta label."
+      }
+    },
+    "klaviyo": {
+      "surface": "Klaviyo MCP server (remote)",
+      "object": "Create and edit campaigns, templates, segments and profiles, schedule sends and read performance through Klaviyo's remote MCP server.",
+      "setup": {
+        "level": "Easy",
+        "tier": "hosted-mcp",
+        "note": "Add the remote endpoint and approve OAuth; optional parameters limit tools to read-only or core.",
+        "documentation": {
+          "label": "Klaviyo MCP server (remote)",
+          "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "Yes",
+        "publish": "Yes"
+      },
+      "coverage": {
+        "level": "End to end",
+        "note": "Brief to scheduled campaign can stay in one conversation, with human approval of the send."
+      },
+      "blocker": "A send tool exists; scheduling asks for confirmation. Use read-only mode for analysis-only connections.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Build a campaign from a brief and attach a template.",
+        "Create a segment for a lifecycle send.",
+        "Review last month's flow and campaign results."
+      ],
+      "actionScopes": {
+        "read": "Campaigns, flows, templates, profiles, segments, lists and reporting.",
+        "create": "Campaigns, messages, templates, segments, lists, profiles and flows.",
+        "modify": "Campaign content and schedule, templates, segments, profiles and flow status.",
+        "delete": "Campaigns, templates, flows, segments and lists.",
+        "publish": "Send or schedule a campaign; scheduling requires confirmation."
+      },
+      "readSummary": "Campaigns, flows, templates, profiles, segments, lists and reporting.",
+      "writeSummary": "Campaigns, messages, templates, segments, lists, profiles and flows. Send or schedule a campaign; scheduling requires confirmation.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server",
+          "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools",
+          "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server"
+        ],
+        "note": "Official remote server; individual tools marked beta are opt-in."
+      }
+    },
+    "mailchimp": {
+      "surface": "Mailchimp MCP server",
+      "object": "Draft and edit campaigns, build segments, send tests and schedule campaigns through Mailchimp's hosted MCP server.",
+      "setup": {
+        "level": "Easy",
+        "tier": "native-app",
+        "note": "Install the Intuit Mailchimp connector or add the hosted endpoint, then grant Read, Write or Send.",
+        "documentation": {
+          "label": "Mailchimp MCP server",
+          "url": "https://mailchimp.com/developer/mcp"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "Unverified",
+        "publish": "Partial"
+      },
+      "coverage": {
+        "level": "Most steps",
+        "note": "Draft, test and schedule can be prepared; final checks stay with the user."
+      },
+      "blocker": "Writes run only after the user confirms a preview. The core catalogue documents scheduling, not immediate sends.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Draft a newsletter from approved copy.",
+        "Create a segment for a re-engagement send.",
+        "Send a test and schedule the campaign."
+      ],
+      "actionScopes": {
+        "read": "Campaigns, audiences, members, tags, templates and reports.",
+        "create": "Campaign drafts and audience segments.",
+        "modify": "Draft settings and content from HTML or a template; segments.",
+        "delete": "Not documented in the core catalogue.",
+        "publish": "Test sends and scheduled sends with lead time; no immediate send in the core catalogue."
+      },
+      "readSummary": "Campaigns, audiences, members, tags, templates and reports.",
+      "writeSummary": "Campaign drafts and audience segments. Test sends and scheduled sends with lead time; no immediate send in the core catalogue.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://mailchimp.com/developer/mcp",
+          "https://mailchimp.com/developer/mcp/guides/connect/",
+          "https://mailchimp.com/developer/mcp/available-tools/core-catalog/"
+        ],
+        "note": "Official hosted server documented without a beta label."
+      }
+    },
+    "braze": {
+      "surface": "Braze MCP server (remote)",
+      "object": "Create campaign drafts, segments, templates and content blocks and read Canvas performance through the remote Braze MCP server.",
+      "setup": {
+        "level": "Moderate",
+        "tier": "hosted-mcp",
+        "note": "An admin approves the MCP client; users sign in with OAuth and the MCP permission.",
+        "documentation": {
+          "label": "Braze MCP server (remote)",
+          "url": "https://www.braze.com/docs/user_guide/brazeai/mcp_server/"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Partial",
+        "delete": "Partial",
+        "publish": "No"
+      },
+      "coverage": {
+        "level": "Some steps",
+        "note": "Drafting and segmentation are covered; launch and Canvas journeys stay in Braze."
+      },
+      "blocker": "Campaigns are launched from the Braze dashboard, not through MCP. Canvas tools are read-only.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Draft a campaign and its segment for review.",
+        "Update an email template or content block.",
+        "Summarise Canvas performance."
+      ],
+      "actionScopes": {
+        "read": "Campaigns, Canvases, segments, templates, content blocks and analytics; no user-level personal data.",
+        "create": "Campaign drafts, segments, email templates, content blocks and media assets.",
+        "modify": "Campaign drafts, segments, templates and content blocks; Canvases are read-only.",
+        "delete": "Archive campaigns and segments; delete campaign messages and variations.",
+        "publish": "No launch or send; drafts are launched in the dashboard."
+      },
+      "readSummary": "Campaigns, Canvases, segments, templates, content blocks and analytics; no user-level personal data.",
+      "writeSummary": "Campaign drafts, segments, email templates, content blocks and media assets. No launch or send; drafts are launched in the dashboard.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://www.braze.com/docs/user_guide/brazeai/mcp_server/",
+          "https://www.braze.com/docs/user_guide/brazeai/mcp_server/available_api_functions/"
+        ],
+        "note": "Official remote server; the earlier local server is deprecated."
+      }
+    },
+    "customer-io": {
+      "surface": "Customer.io MCP server",
+      "object": "Read workspace data and manage automations, segments, one-time sends and templates through Customer.io's MCP server, with live changes behind a separate permission.",
+      "setup": {
+        "level": "Moderate",
+        "tier": "hosted-mcp",
+        "note": "An admin enables MCP; each user signs in and picks workspaces.",
+        "documentation": {
+          "label": "Customer.io MCP server",
+          "url": "https://docs.customer.io/ai/mcp/get-started/"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "Partial",
+        "publish": "Depends"
+      },
+      "coverage": {
+        "level": "Depends",
+        "note": "Draft work is covered by default; live sends depend on admin settings."
+      },
+      "blocker": "Turning on live edits lets every MCP connection in the account change live data.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Draft a one-time send and its segment.",
+        "Review an automation before launch.",
+        "Update people attributes in bulk."
+      ],
+      "actionScopes": {
+        "read": "Workspace data through the API; personal data needs a separate toggle.",
+        "create": "Draft automations, segments, one-time sends, templates and people.",
+        "modify": "Drafts by default; live items need the live-edit permission.",
+        "delete": "Drafts; live items are protected by default.",
+        "publish": "Sends and automation publishing need the live-edit permission."
+      },
+      "readSummary": "Workspace data through the API; personal data needs a separate toggle.",
+      "writeSummary": "Draft automations, segments, one-time sends, templates and people. Sends and automation publishing need the live-edit permission.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "beta",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://docs.customer.io/ai/mcp/get-started/",
+          "https://docs.customer.io/ai/mcp/claude/"
+        ],
+        "note": "Official server introduced as a beta feature; documentation updated 4 December 2026."
+      }
+    },
+    "buffer": {
+      "surface": "Buffer MCP server",
+      "object": "Create, schedule, publish, edit and delete posts, manage ideas and templates and read post metrics through Buffer's hosted MCP server.",
+      "setup": {
+        "level": "Easy",
+        "tier": "hosted-mcp",
+        "note": "Add the hosted endpoint and sign in with OAuth.",
+        "documentation": {
+          "label": "Buffer MCP server",
+          "url": "https://developers.buffer.com/guides/integrations/mcp.html"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "Yes",
+        "publish": "Yes"
+      },
+      "coverage": {
+        "level": "End to end",
+        "note": "Plan, schedule, publish and review results for connected channels."
+      },
+      "blocker": "Posts can publish immediately; most clients ask for approval before write tools run. Metrics refresh once a day.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Turn an approved brief into a week of scheduled posts.",
+        "Reschedule or edit queued posts.",
+        "Report on last month's post metrics."
+      ],
+      "actionScopes": {
+        "read": "Channels, posts, ideas, templates and aggregated post metrics.",
+        "create": "Posts, ideas and post templates.",
+        "modify": "Posts and post templates.",
+        "delete": "Posts and post templates; post deletion is permanent.",
+        "publish": "Add to queue, share now or schedule a custom time, per channel."
+      },
+      "readSummary": "Channels, posts, ideas, templates and aggregated post metrics.",
+      "writeSummary": "Posts, ideas and post templates. Add to queue, share now or schedule a custom time, per channel.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://developers.buffer.com/guides/integrations/mcp.html",
+          "https://buffer.com/mcp"
+        ],
+        "note": "Official hosted server documented without a beta label."
+      }
+    },
+    "hootsuite-perch": {
+      "surface": "Hootsuite Perch MCP server",
+      "object": "Hootsuite's Perch MCP server drafts and schedules posts, uses the content library and reviews post performance.",
+      "setup": {
+        "level": "Easy",
+        "tier": "hosted-mcp",
+        "note": "Connect the Perch endpoint in the AI client and sign in with Hootsuite.",
+        "documentation": {
+          "label": "Hootsuite Perch MCP server",
+          "url": "https://www.hootsuite.com/integrations/mcp"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Unverified",
+        "delete": "Unverified",
+        "publish": "Unverified"
+      },
+      "coverage": {
+        "level": "Some steps",
+        "note": "Drafting and planning are covered; approval and publishing stay in Hootsuite."
+      },
+      "blocker": "Hootsuite describes a human-in-the-loop publishing model; a direct publish tool is not listed on the reviewed page.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Draft posts from a content brief.",
+        "Schedule drafts for review.",
+        "Find top posts by impressions."
+      ],
+      "actionScopes": {
+        "read": "Posts, content library and performance such as impressions and top posts.",
+        "create": "Drafts, including drafts with a scheduled time.",
+        "modify": "Not documented as a tool list on the reviewed page.",
+        "delete": "Not documented on the reviewed page.",
+        "publish": "Hootsuite keeps publishing control with the organisation; not confirmed as a direct tool."
+      },
+      "readSummary": "Posts, content library and performance such as impressions and top posts.",
+      "writeSummary": "Drafts, including drafts with a scheduled time. Hootsuite keeps publishing control with the organisation; not confirmed as a direct tool.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://www.hootsuite.com/integrations/mcp",
+          "https://www.hootsuite.com/legal/mcp-server-terms"
+        ],
+        "note": "Official hosted servers listed on Hootsuite's integrations page without a beta label."
+      }
+    },
+    "zoho-social": {
+      "surface": "Zoho Social MCP",
+      "object": "Zoho Social MCP offers 31 tools to draft, validate, schedule and publish posts and manage media across connected networks.",
+      "setup": {
+        "level": "Moderate",
+        "tier": "hosted-mcp",
+        "note": "Create a server at mcp.zoho.com, choose Zoho Social tools, then connect the client.",
+        "documentation": {
+          "label": "Zoho Social MCP",
+          "url": "https://www.zoho.com/social/mcp.html"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Yes",
+        "modify": "Yes",
+        "delete": "Unverified",
+        "publish": "Yes"
+      },
+      "coverage": {
+        "level": "Most steps",
+        "note": "Draft to scheduled post is covered; reporting is not described on the reviewed page."
+      },
+      "blocker": "Posts can publish immediately. Delete and insight tools are not described on the reviewed page.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Validate a post against each network's limits before scheduling.",
+        "Schedule a launch sequence across networks.",
+        "Upload campaign media to the library."
+      ],
+      "actionScopes": {
+        "read": "Schedule queue, drafts and media library.",
+        "create": "Drafts and media uploads.",
+        "modify": "Scheduled timing and drafts.",
+        "delete": "Not described on the reviewed page.",
+        "publish": "Publish now or schedule across connected networks, with per-network validation."
+      },
+      "readSummary": "Schedule queue, drafts and media library.",
+      "writeSummary": "Drafts and media uploads. Publish now or schedule across connected networks, with per-network validation.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://www.zoho.com/social/mcp.html",
+          "https://www.zoho.com/blog/social/meet-zoho-social-mcp.html"
+        ],
+        "note": "Official Zoho MCP service; no beta label on the reviewed page."
+      }
+    },
+    "meta-organic": {
+      "surface": "Pages API and Instagram content publishing (custom integration)",
+      "object": "Meta's official MCP servers cover ads, developer tools and WhatsApp Business; none was found for organic Page or Instagram posts.",
+      "setup": {
+        "level": "Hard",
+        "tier": "none-verified",
+        "note": "Build against the Graph API with app review, or connect through a scheduling tool.",
+        "documentation": {
+          "label": "Pages API and Instagram content publishing (custom integration)",
+          "url": "https://developers.facebook.com/documentation/mcp"
+        }
+      },
+      "actions": {
+        "read": "Unverified",
+        "create": "Unverified",
+        "modify": "Unverified",
+        "delete": "Unverified",
+        "publish": "Unverified"
+      },
+      "coverage": {
+        "level": "Assist only",
+        "note": "Use a scheduling tool such as Buffer for organic posting through AI."
+      },
+      "blocker": "Organic publishing needs a custom API integration or a scheduling tool; no official organic MCP was found on 8 December 2026.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Route organic posts through a scheduling tool with an official MCP."
+      ],
+      "actionScopes": {
+        "read": "No official MCP route for organic content was found.",
+        "create": "No official MCP route for organic content was found.",
+        "modify": "No official MCP route for organic content was found.",
+        "delete": "No official MCP route for organic content was found.",
+        "publish": "No official MCP route for organic content was found."
+      },
+      "readSummary": "No official MCP route for organic content was found.",
+      "writeSummary": "No official MCP route for organic content was found. No official MCP route for organic content was found.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "unverified",
+        "availability": "unverified",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://developers.facebook.com/documentation/mcp"
+        ],
+        "note": "No official organic publishing MCP found in the reviewed documentation."
+      }
+    },
+    "intercom": {
+      "surface": "Intercom MCP server",
+      "object": "Search conversations, contacts and companies, add internal notes and create or update Help Center articles through Intercom's remote MCP server.",
+      "setup": {
+        "level": "Easy",
+        "tier": "hosted-mcp",
+        "note": "Add the regional endpoint and approve OAuth.",
+        "documentation": {
+          "label": "Intercom MCP server",
+          "url": "https://developers.intercom.com/docs/guides/mcp"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Partial",
+        "modify": "Partial",
+        "delete": "No",
+        "publish": "Partial"
+      },
+      "coverage": {
+        "level": "Some steps",
+        "note": "Triage research and knowledge-base upkeep are covered; replies stay with the team."
+      },
+      "blocker": "Cannot send customer-visible replies; internal notes only. Contacts and companies are read-only.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Summarise open conversations on a topic.",
+        "Add an internal note with suggested next steps.",
+        "Update a Help Center article from a recurring question."
+      ],
+      "actionScopes": {
+        "read": "Conversations, tickets, contacts, companies and Help Center articles.",
+        "create": "Internal notes and Help Center articles.",
+        "modify": "Help Center articles.",
+        "delete": "No delete tools are listed.",
+        "publish": "Articles can be set to published; customer replies are not supported."
+      },
+      "readSummary": "Conversations, tickets, contacts, companies and Help Center articles.",
+      "writeSummary": "Internal notes and Help Center articles. Articles can be set to published; customer replies are not supported.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://developers.intercom.com/docs/guides/mcp",
+          "https://www.intercom.com/integrations/connectors/intercom-mcp-server"
+        ],
+        "note": "Official remote server documented without a beta label."
+      }
+    },
+    "hootsuite-nest": {
+      "surface": "Hootsuite Nest MCP server",
+      "object": "Hootsuite's Nest MCP server triages the social inbox, assigns and resolves conversations, adds internal notes and replies with saved responses.",
+      "setup": {
+        "level": "Easy",
+        "tier": "hosted-mcp",
+        "note": "Connect the Nest endpoint in the AI client and sign in with Hootsuite.",
+        "documentation": {
+          "label": "Hootsuite Nest MCP server",
+          "url": "https://www.hootsuite.com/integrations/mcp"
+        }
+      },
+      "actions": {
+        "read": "Yes",
+        "create": "Partial",
+        "modify": "Yes",
+        "delete": "Unverified",
+        "publish": "Partial"
+      },
+      "coverage": {
+        "level": "Most steps",
+        "note": "Triage, routing and templated replies are covered; sensitive cases stay with the team."
+      },
+      "blocker": "Replies use saved responses; free-form reply tools are not described on the reviewed page.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Triage overnight inbox messages by topic.",
+        "Assign complaints to the right owner.",
+        "Reply to routine questions with saved responses."
+      ],
+      "actionScopes": {
+        "read": "Inbox conversations and post comments on supported networks.",
+        "create": "Internal notes.",
+        "modify": "Assignment, tags and resolution status.",
+        "delete": "Not described on the reviewed page.",
+        "publish": "Replies with saved responses."
+      },
+      "readSummary": "Inbox conversations and post comments on supported networks.",
+      "writeSummary": "Internal notes. Replies with saved responses.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "official",
+        "availability": "generally-available",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://www.hootsuite.com/integrations/mcp",
+          "https://www.hootsuite.com/legal/mcp-server-terms"
+        ],
+        "note": "Official hosted server listed on Hootsuite's integrations page without a beta label."
+      }
+    },
+    "zendesk": {
+      "surface": "Zendesk Support API (custom integration)",
+      "object": "No official Zendesk MCP server for Support tickets was found in the reviewed developer documentation; the Support API remains the route.",
+      "setup": {
+        "level": "Hard",
+        "tier": "custom-api",
+        "note": "Build a custom integration against the Support API with OAuth.",
+        "documentation": {
+          "label": "Zendesk Support API (custom integration)",
+          "url": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/"
+        }
+      },
+      "actions": {
+        "read": "Unverified",
+        "create": "Unverified",
+        "modify": "Unverified",
+        "delete": "Unverified",
+        "publish": "Unverified"
+      },
+      "coverage": {
+        "level": "Assist only",
+        "note": "Ticket work through AI needs a custom integration today."
+      },
+      "blocker": "Third-party MCP servers exist but are not Zendesk's own. Review their data handling before connecting.",
+      "evidenceBasis": "Documentation reviewed",
+      "dailyTasks": [
+        "Export ticket summaries through a custom integration for review."
+      ],
+      "actionScopes": {
+        "read": "No official MCP route verified.",
+        "create": "No official MCP route verified.",
+        "modify": "No official MCP route verified.",
+        "delete": "No official MCP route verified.",
+        "publish": "No official MCP route verified."
+      },
+      "readSummary": "No official MCP route verified.",
+      "writeSummary": "No official MCP route verified. No official MCP route verified.",
+      "reviewStatus": "current",
+      "connection": {
+        "provenance": "unverified",
+        "availability": "unverified",
+        "evidence": "documentation",
+        "checkedOn": "2026-12-08",
+        "sourceUrls": [
+          "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/",
+          "https://developer.zendesk.com/"
+        ],
+        "note": "No official MCP server found in the reviewed developer documentation."
+      }
+    }
+  }
+}

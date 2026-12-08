@@ -3,8 +3,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const cms = process.argv.includes('--cms');
-const prefix = cms ? 'cms-' : '';
+const crm = process.argv.includes('--crm');
+const cms = process.argv.includes('--cms') || crm;
+const prefix = crm ? 'crm-' : cms ? 'cms-' : '';
 const data = JSON.parse(await readFile(resolve(root, 'data/' + prefix + 'tools.json'), 'utf8'));
 const editorial = JSON.parse(await readFile(resolve(root, 'data/' + prefix + 'ratings.json'), 'utf8'));
 const workflowData = JSON.parse(await readFile(resolve(root, 'data/' + prefix + 'workflows.json'), 'utf8'));
@@ -26,7 +27,11 @@ const allowedSections = new Set([
   'Modelling',
   'CMS and site builders',
   'Content platforms',
-  'Commerce content'
+  'Commerce content',
+  'CRM',
+  'Email and lifecycle',
+  'Social publishing',
+  'Community and social care'
 ]);
 const gradePattern = /^(A\+|A|A-|B\+|B|B-|C\+|C|C-|D|F)$/;
 const allowedPosition = new Set(['Reference', 'Emerging', 'Specialist']);
