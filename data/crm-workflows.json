@@ -92,7 +92,7 @@
         "publish": "Not applicable to CRM records."
       },
       "readSummary": "Contacts, companies, deals, tickets, line items, products and their associations.",
-      "writeSummary": "Contacts, companies, deals, tickets, leads, line items and products, within user permissions. Not applicable to CRM records.",
+      "writeSummary": "Contacts, companies, deals, tickets, leads, line items and products, within user permissions.",
       "reviewStatus": "current",
       "connection": {
         "provenance": "official",
@@ -145,7 +145,7 @@
         "publish": "Not applicable to CRM records."
       },
       "readSummary": "Org data and queries the authenticated user can see.",
-      "writeSummary": "Depends on the server enabled and the user's object permissions. Not applicable to CRM records.",
+      "writeSummary": "Depends on the server enabled and the user's object permissions.",
       "reviewStatus": "current",
       "connection": {
         "provenance": "official",
@@ -198,7 +198,7 @@
         "publish": "Not applicable to CRM records."
       },
       "readSummary": "Records, modules and field schemas, including COQL queries.",
-      "writeSummary": "Records in standard and custom modules through Data Operations. Not applicable to CRM records.",
+      "writeSummary": "Records in standard and custom modules through Data Operations.",
       "reviewStatus": "current",
       "connection": {
         "provenance": "official",
@@ -250,7 +250,7 @@
         "publish": "Not applicable to CRM records."
       },
       "readSummary": "Records, lists, views, notes, tasks, meetings, calls and emails.",
-      "writeSummary": "Records, notes, tasks, comments, lists and views. Not applicable to CRM records.",
+      "writeSummary": "Records, notes, tasks, comments, lists and views.",
       "reviewStatus": "current",
       "connection": {
         "provenance": "official",
@@ -665,7 +665,7 @@
         "publish": "No official MCP route for organic content was found."
       },
       "readSummary": "No official MCP route for organic content was found.",
-      "writeSummary": "No official MCP route for organic content was found. No official MCP route for organic content was found.",
+      "writeSummary": "No official MCP route for organic content was found.",
       "reviewStatus": "current",
       "connection": {
         "provenance": "unverified",
@@ -818,7 +818,7 @@
         "publish": "No official MCP route verified."
       },
       "readSummary": "No official MCP route verified.",
-      "writeSummary": "No official MCP route verified. No official MCP route verified.",
+      "writeSummary": "No official MCP route verified.",
       "reviewStatus": "current",
       "connection": {
         "provenance": "unverified",
