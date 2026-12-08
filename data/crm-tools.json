@@ -1,0 +1,848 @@
+{
+  "meta": {
+    "title": "The AI CRM and Social Index",
+    "description": "CRM, email, social publishing and community care platforms assessed for AI and LLM workflows, with documented routes, permissions and limits.",
+    "updatedOn": "2026-12-08",
+    "maintainer": "The Detail Department",
+    "scope": "Reading and changing CRM records, lifecycle messages, social posts and customer conversations through the named MCP or API route.",
+    "version": "0.1"
+  },
+  "tools": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "category": "CRM",
+      "channels": [
+        "CRM",
+        "Sales"
+      ],
+      "jobs": [
+        "Read",
+        "Create",
+        "Update",
+        "Associate"
+      ],
+      "summary": "Read, create and update CRM records such as contacts, companies, deals and tickets through the remote HubSpot MCP server.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "read-write",
+        "label": "Remote HubSpot MCP server",
+        "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server"
+      },
+      "plugin": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Official app or directory connector",
+        "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server"
+      },
+      "access": "All HubSpot accounts. Actions follow the signed-in user's HubSpot permissions. Quotes need Revenue Hub Professional or Enterprise.",
+      "caution": "With sensitive data turned on, calls, emails, meetings, notes and tasks are blocked through MCP. Marketing email and social tools are not documented on this route.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Remote MCP server",
+          "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server",
+          "kind": "official"
+        },
+        {
+          "label": "Integrate with the remote MCP server",
+          "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server",
+          "kind": "official"
+        },
+        {
+          "label": "General availability changelog",
+          "url": "https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "category": "CRM",
+      "channels": [
+        "CRM",
+        "Sales",
+        "Service"
+      ],
+      "jobs": [
+        "Read",
+        "Create",
+        "Update",
+        "Delete",
+        "Run flows"
+      ],
+      "summary": "Salesforce Hosted MCP Servers expose org data, flows, Apex actions and queries to MCP clients through a Salesforce-managed endpoint.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "mixed",
+        "label": "Salesforce Hosted MCP Servers",
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/index.html"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/index.html"
+      },
+      "access": "Enterprise Edition orgs and above. The documentation states the servers are intended for customers with Flex Credits and usage may be billed.",
+      "caution": "Requires an external client app with the MCP scope. Individual servers carry their own GA, beta or preview status.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Hosted MCP Servers guide",
+          "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/index.html",
+          "kind": "official"
+        },
+        {
+          "label": "General availability announcement",
+          "url": "https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available",
+          "kind": "official"
+        },
+        {
+          "label": "Connect Claude with hosted MCP servers",
+          "url": "https://developer.salesforce.com/blogs/2026/05/connect-claude-with-salesforce-hosted-mcp-servers",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "zoho-crm",
+      "name": "Zoho CRM",
+      "category": "CRM",
+      "channels": [
+        "CRM",
+        "Sales"
+      ],
+      "jobs": [
+        "Read",
+        "Create",
+        "Update",
+        "Delete",
+        "Configure"
+      ],
+      "summary": "Four pre-built Zoho CRM MCP servers cover read-only insights, record operations, module customisation and workflow automation.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "mixed",
+        "label": "Zoho CRM pre-built MCP servers",
+        "url": "https://www.zoho.com/crm/developer/docs/mcp/overview.html"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://www.zoho.com/crm/developer/docs/mcp/overview.html"
+      },
+      "access": "A Zoho CRM account with suitable user permissions. MCP calls consume API credits like standard API calls.",
+      "caution": "The Data Operations server can create, update and delete records; choose the read-only Data Insights server when writes are not needed.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Zoho CRM MCP servers overview",
+          "url": "https://www.zoho.com/crm/developer/docs/mcp/overview.html",
+          "kind": "official"
+        },
+        {
+          "label": "Claude setup",
+          "url": "https://www.zoho.com/crm/developer/docs/mcp/setup/claude.html",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "attio",
+      "name": "Attio",
+      "category": "CRM",
+      "channels": [
+        "CRM",
+        "Sales"
+      ],
+      "jobs": [
+        "Read",
+        "Create",
+        "Update",
+        "Notes",
+        "Tasks"
+      ],
+      "summary": "Search, read, create and update people, companies, deals, notes, tasks and lists through Attio's hosted MCP server.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "read-write",
+        "label": "Attio MCP",
+        "url": "https://docs.attio.com/mcp/overview"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://docs.attio.com/mcp/overview"
+      },
+      "access": "Any Attio workspace user; access follows the user's Attio permissions. The SQL tool is not available on every plan.",
+      "caution": "Write tools ask for confirmation in most clients; merges and list changes affect shared workspace data.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Attio MCP overview",
+          "url": "https://docs.attio.com/mcp/overview",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "klaviyo",
+      "name": "Klaviyo",
+      "category": "Email and SMS",
+      "channels": [
+        "Email",
+        "SMS",
+        "Lifecycle"
+      ],
+      "jobs": [
+        "Read",
+        "Create",
+        "Edit",
+        "Schedule",
+        "Send"
+      ],
+      "summary": "Create and edit campaigns, templates, segments and profiles, schedule sends and read performance through Klaviyo's remote MCP server.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "read-write",
+        "label": "Klaviyo MCP server (remote)",
+        "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+      },
+      "access": "Remote server open to users with the Owner, Admin or Manager role. A read-only mode removes write tools.",
+      "caution": "A send tool exists; scheduling asks for confirmation. Use read-only mode for analysis-only connections.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Klaviyo MCP server",
+          "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server",
+          "kind": "official"
+        },
+        {
+          "label": "Available tools",
+          "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools",
+          "kind": "official"
+        },
+        {
+          "label": "Connect to the MCP server",
+          "url": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "mailchimp",
+      "name": "Mailchimp",
+      "category": "Email",
+      "channels": [
+        "Email",
+        "Lifecycle"
+      ],
+      "jobs": [
+        "Read",
+        "Draft",
+        "Edit",
+        "Schedule"
+      ],
+      "summary": "Draft and edit campaigns, build segments, send tests and schedule campaigns through Mailchimp's hosted MCP server.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "mixed",
+        "label": "Mailchimp MCP server",
+        "url": "https://mailchimp.com/developer/mcp"
+      },
+      "plugin": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Official app or directory connector",
+        "url": "https://mailchimp.com/developer/mcp"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://mailchimp.com/developer/mcp"
+      },
+      "access": "OAuth with the Mailchimp login. Read, Write and Send permissions are granted separately; a Viewer user stays read-only.",
+      "caution": "Writes run only after the user confirms a preview. The core catalogue documents scheduling, not immediate sends.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Mailchimp MCP",
+          "url": "https://mailchimp.com/developer/mcp",
+          "kind": "official"
+        },
+        {
+          "label": "Connect guide",
+          "url": "https://mailchimp.com/developer/mcp/guides/connect/",
+          "kind": "official"
+        },
+        {
+          "label": "Core tool catalogue",
+          "url": "https://mailchimp.com/developer/mcp/available-tools/core-catalog/",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "braze",
+      "name": "Braze",
+      "category": "Customer engagement",
+      "channels": [
+        "Email",
+        "Push",
+        "SMS",
+        "In-app"
+      ],
+      "jobs": [
+        "Read",
+        "Draft",
+        "Edit",
+        "Segment"
+      ],
+      "summary": "Create campaign drafts, segments, templates and content blocks and read Canvas performance through the remote Braze MCP server.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "mixed",
+        "label": "Braze MCP server (remote)",
+        "url": "https://www.braze.com/docs/user_guide/brazeai/mcp_server/"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://www.braze.com/docs/user_guide/brazeai/mcp_server/"
+      },
+      "access": "Not available to free trial accounts. Users need the MCP permission and an admin must approve the client.",
+      "caution": "Campaigns are launched from the Braze dashboard, not through MCP. Canvas tools are read-only.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "The Braze MCP server",
+          "url": "https://www.braze.com/docs/user_guide/brazeai/mcp_server/",
+          "kind": "official"
+        },
+        {
+          "label": "Available API functions",
+          "url": "https://www.braze.com/docs/user_guide/brazeai/mcp_server/available_api_functions/",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "customer-io",
+      "name": "Customer.io",
+      "category": "Customer engagement",
+      "channels": [
+        "Email",
+        "Push",
+        "SMS",
+        "Lifecycle"
+      ],
+      "jobs": [
+        "Read",
+        "Draft",
+        "Edit",
+        "Send"
+      ],
+      "summary": "Read workspace data and manage automations, segments, one-time sends and templates through Customer.io's MCP server, with live changes behind a separate permission.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "mixed",
+        "label": "Customer.io MCP server",
+        "url": "https://docs.customer.io/ai/mcp/get-started/"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://docs.customer.io/ai/mcp/get-started/"
+      },
+      "access": "An account admin must enable MCP. Live sends and publishing need an extra admin toggle and a role that can send.",
+      "caution": "Turning on live edits lets every MCP connection in the account change live data.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Get started with the MCP server",
+          "url": "https://docs.customer.io/ai/mcp/get-started/",
+          "kind": "official"
+        },
+        {
+          "label": "Claude setup",
+          "url": "https://docs.customer.io/ai/mcp/claude/",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "buffer",
+      "name": "Buffer",
+      "category": "Social publishing",
+      "channels": [
+        "Social"
+      ],
+      "jobs": [
+        "Read",
+        "Draft",
+        "Schedule",
+        "Publish",
+        "Report"
+      ],
+      "summary": "Create, schedule, publish, edit and delete posts, manage ideas and templates and read post metrics through Buffer's hosted MCP server.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "read-write",
+        "label": "Buffer MCP server",
+        "url": "https://developers.buffer.com/guides/integrations/mcp.html"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://developers.buffer.com/guides/integrations/mcp.html"
+      },
+      "access": "Any Buffer account; rate limits and metric history depend on the plan.",
+      "caution": "Posts can publish immediately; most clients ask for approval before write tools run. Metrics refresh once a day.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Buffer MCP server",
+          "url": "https://developers.buffer.com/guides/integrations/mcp.html",
+          "kind": "official"
+        },
+        {
+          "label": "Buffer MCP",
+          "url": "https://buffer.com/mcp",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "hootsuite-perch",
+      "name": "Hootsuite Perch",
+      "category": "Social publishing",
+      "channels": [
+        "Social"
+      ],
+      "jobs": [
+        "Draft",
+        "Schedule",
+        "Report"
+      ],
+      "summary": "Hootsuite's Perch MCP server drafts and schedules posts, uses the content library and reviews post performance.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "mixed",
+        "label": "Hootsuite Perch MCP server",
+        "url": "https://www.hootsuite.com/integrations/mcp"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://www.hootsuite.com/integrations/mcp"
+      },
+      "access": "An active Hootsuite account with access to the relevant product.",
+      "caution": "Hootsuite describes a human-in-the-loop publishing model; a direct publish tool is not listed on the reviewed page.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Hootsuite MCP integrations",
+          "url": "https://www.hootsuite.com/integrations/mcp",
+          "kind": "official"
+        },
+        {
+          "label": "MCP server terms",
+          "url": "https://www.hootsuite.com/legal/mcp-server-terms",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "zoho-social",
+      "name": "Zoho Social",
+      "category": "Social publishing",
+      "channels": [
+        "Social"
+      ],
+      "jobs": [
+        "Draft",
+        "Schedule",
+        "Publish",
+        "Validate",
+        "Media"
+      ],
+      "summary": "Zoho Social MCP offers 31 tools to draft, validate, schedule and publish posts and manage media across connected networks.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "read-write",
+        "label": "Zoho Social MCP",
+        "url": "https://www.zoho.com/social/mcp.html"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://www.zoho.com/social/mcp.html"
+      },
+      "access": "An active Zoho Social account; the server is created at mcp.zoho.com.",
+      "caution": "Posts can publish immediately. Delete and insight tools are not described on the reviewed page.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Zoho Social MCP",
+          "url": "https://www.zoho.com/social/mcp.html",
+          "kind": "official"
+        },
+        {
+          "label": "Launch announcement",
+          "url": "https://www.zoho.com/blog/social/meet-zoho-social-mcp.html",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "meta-organic",
+      "name": "Facebook Pages and Instagram",
+      "category": "Social networks",
+      "channels": [
+        "Social"
+      ],
+      "jobs": [
+        "Publish",
+        "Read"
+      ],
+      "summary": "Meta's official MCP servers cover ads, developer tools and WhatsApp Business; none was found for organic Page or Instagram posts.",
+      "mcp": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "mode": "none",
+        "control": "none",
+        "label": "No official MCP verified"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://developers.facebook.com/documentation/mcp"
+      },
+      "access": "A Meta app with the required permissions and app review for publishing.",
+      "caution": "Organic publishing needs a custom API integration or a scheduling tool; no official organic MCP was found on 8 December 2026.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Meta MCP documentation",
+          "url": "https://developers.facebook.com/documentation/mcp",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "intercom",
+      "name": "Intercom",
+      "category": "Customer service",
+      "channels": [
+        "Support",
+        "Messaging"
+      ],
+      "jobs": [
+        "Read",
+        "Note",
+        "Knowledge base"
+      ],
+      "summary": "Search conversations, contacts and companies, add internal notes and create or update Help Center articles through Intercom's remote MCP server.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "mixed",
+        "label": "Intercom MCP server",
+        "url": "https://developers.intercom.com/docs/guides/mcp"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://developers.intercom.com/docs/guides/mcp"
+      },
+      "access": "US and EU hosted workspaces; Australian workspaces are not yet supported.",
+      "caution": "Cannot send customer-visible replies; internal notes only. Contacts and companies are read-only.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Model Context Protocol guide",
+          "url": "https://developers.intercom.com/docs/guides/mcp",
+          "kind": "official"
+        },
+        {
+          "label": "Intercom MCP server",
+          "url": "https://www.intercom.com/integrations/connectors/intercom-mcp-server",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "hootsuite-nest",
+      "name": "Hootsuite Nest",
+      "category": "Social inbox",
+      "channels": [
+        "Social",
+        "Support"
+      ],
+      "jobs": [
+        "Triage",
+        "Reply",
+        "Assign",
+        "Resolve"
+      ],
+      "summary": "Hootsuite's Nest MCP server triages the social inbox, assigns and resolves conversations, adds internal notes and replies with saved responses.",
+      "mcp": {
+        "provenance": "official",
+        "maturity": "available",
+        "mode": "remote",
+        "control": "read-write",
+        "label": "Hootsuite Nest MCP server",
+        "url": "https://www.hootsuite.com/integrations/mcp"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://www.hootsuite.com/integrations/mcp"
+      },
+      "access": "An active Hootsuite account with access to the inbox product.",
+      "caution": "Replies use saved responses; free-form reply tools are not described on the reviewed page.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Hootsuite MCP integrations",
+          "url": "https://www.hootsuite.com/integrations/mcp",
+          "kind": "official"
+        },
+        {
+          "label": "MCP server terms",
+          "url": "https://www.hootsuite.com/legal/mcp-server-terms",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "id": "zendesk",
+      "name": "Zendesk",
+      "category": "Customer service",
+      "channels": [
+        "Support"
+      ],
+      "jobs": [
+        "Read",
+        "Update"
+      ],
+      "summary": "No official Zendesk MCP server for Support tickets was found in the reviewed developer documentation; the Support API remains the route.",
+      "mcp": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "mode": "none",
+        "control": "none",
+        "label": "No official MCP verified"
+      },
+      "plugin": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "cli": {
+        "provenance": "none",
+        "maturity": "none-verified",
+        "label": "Not assessed in this route"
+      },
+      "developer": {
+        "provenance": "official",
+        "maturity": "available",
+        "label": "Evaluated route documentation",
+        "url": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/"
+      },
+      "access": "A Zendesk Support plan with API access and an OAuth client or API token.",
+      "caution": "Third-party MCP servers exist but are not Zendesk's own. Review their data handling before connecting.",
+      "verifiedOn": "2026-12-08",
+      "sources": [
+        {
+          "label": "Tickets API reference",
+          "url": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/",
+          "kind": "official"
+        },
+        {
+          "label": "Zendesk developer documentation",
+          "url": "https://developer.zendesk.com/",
+          "kind": "official"
+        }
+      ]
+    }
+  ]
+}

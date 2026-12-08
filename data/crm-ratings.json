@@ -1,0 +1,248 @@
+{
+  "meta": {
+    "version": "0.1",
+    "updatedOn": "2026-12-08",
+    "definition": "Editorial comparison of what external AI can read, write and how easily it connects. Same combined lens across categories; not a vendor-quality score.",
+    "statusDefinition": {
+      "Production": "Dependable enough for a controlled recurring workflow today.",
+      "Test": "Worth piloting, but access, maturity or control needs a bounded test.",
+      "Research": "Useful specialist capability, not a daily operating interface."
+    },
+    "featuredTools": [
+      "hubspot",
+      "klaviyo",
+      "buffer",
+      "intercom",
+      "attio"
+    ],
+    "sectionOrder": [
+      "CRM",
+      "Email and lifecycle",
+      "Social publishing",
+      "Community and social care"
+    ]
+  },
+  "ratings": {
+    "hubspot": {
+      "section": "CRM",
+      "readiness": "Production",
+      "grade": "A-",
+      "position": "Reference",
+      "positives": [
+        "Generally available to all HubSpot accounts.",
+        "Creates and updates core CRM records with the user's own permissions.",
+        "Respects pipeline validation and conditional field rules."
+      ],
+      "negatives": [
+        "No record deletion, marketing email or social tools on this route.",
+        "Activity objects are blocked when sensitive data is turned on."
+      ]
+    },
+    "salesforce": {
+      "section": "CRM",
+      "readiness": "Test",
+      "grade": "B",
+      "position": "Reference",
+      "positives": [
+        "Salesforce-managed endpoint; no self-hosted server.",
+        "Transactions run as the authenticated user.",
+        "Can expose flows and Apex actions, not only records."
+      ],
+      "negatives": [
+        "Enterprise Edition and Flex Credits billing apply.",
+        "Setup needs an external client app and admin work.",
+        "Server status varies between GA, beta and preview."
+      ]
+    },
+    "zoho-crm": {
+      "section": "CRM",
+      "readiness": "Test",
+      "grade": "B+",
+      "position": "Reference",
+      "positives": [
+        "Full create, read, update and delete on records.",
+        "Separate read-only server for safer analysis.",
+        "Actions scoped to the user's CRM permissions."
+      ],
+      "negatives": [
+        "Consumes API credits.",
+        "No status label on the reviewed page.",
+        "Switching organisations needs a reconnection."
+      ]
+    },
+    "attio": {
+      "section": "CRM",
+      "readiness": "Production",
+      "grade": "A-",
+      "position": "Emerging",
+      "positives": [
+        "Broad read and write tools across records, notes, tasks and lists.",
+        "OAuth sign-in with no API key.",
+        "Reads meetings, calls and emails for context."
+      ],
+      "negatives": [
+        "No record deletion tool.",
+        "SQL access depends on the billing plan."
+      ]
+    },
+    "klaviyo": {
+      "section": "Email and lifecycle",
+      "readiness": "Production",
+      "grade": "A",
+      "position": "Reference",
+      "positives": [
+        "Deep write coverage across campaigns, templates, segments and profiles.",
+        "Can schedule and send campaigns.",
+        "Read-only and core-tools modes reduce risk."
+      ],
+      "negatives": [
+        "Restricted to Owner, Admin and Manager roles.",
+        "Some flow tools need the beta flag."
+      ]
+    },
+    "mailchimp": {
+      "section": "Email and lifecycle",
+      "readiness": "Production",
+      "grade": "B+",
+      "position": "Reference",
+      "positives": [
+        "Separate Read, Write and Send permissions.",
+        "Preview and confirm before every write.",
+        "Drafts, tests and schedules campaigns."
+      ],
+      "negatives": [
+        "No immediate send in the core catalogue.",
+        "Templates are read-only in the core catalogue."
+      ]
+    },
+    "braze": {
+      "section": "Email and lifecycle",
+      "readiness": "Production",
+      "grade": "B",
+      "position": "Reference",
+      "positives": [
+        "Drafts campaigns, segments and templates.",
+        "Admin approval and dashboard permissions bound access.",
+        "Personal data is excluded by design."
+      ],
+      "negatives": [
+        "Cannot launch or send.",
+        "Canvas journeys are read-only.",
+        "Not available on free trials."
+      ]
+    },
+    "customer-io": {
+      "section": "Email and lifecycle",
+      "readiness": "Test",
+      "grade": "B+",
+      "position": "Emerging",
+      "positives": [
+        "Drafts by default, with live changes behind explicit permission.",
+        "Generic API tools reach the full surface.",
+        "Region-aware endpoints for US and EU."
+      ],
+      "negatives": [
+        "Introduced as a beta feature.",
+        "Generic API tools need careful prompting.",
+        "Live-edit permission applies account-wide."
+      ]
+    },
+    "buffer": {
+      "section": "Social publishing",
+      "readiness": "Production",
+      "grade": "A-",
+      "position": "Reference",
+      "positives": [
+        "Full post lifecycle including publish and delete.",
+        "Simple OAuth setup.",
+        "Post metrics in the same route."
+      ],
+      "negatives": [
+        "One channel per post call.",
+        "Metrics refresh daily; free plan history is limited."
+      ]
+    },
+    "hootsuite-perch": {
+      "section": "Social publishing",
+      "readiness": "Test",
+      "grade": "B",
+      "position": "Reference",
+      "positives": [
+        "Official hosted endpoints across planning, care and listening.",
+        "Drafts with scheduled times."
+      ],
+      "negatives": [
+        "No public tool list on the reviewed page.",
+        "Direct publishing not confirmed."
+      ]
+    },
+    "zoho-social": {
+      "section": "Social publishing",
+      "readiness": "Test",
+      "grade": "B+",
+      "position": "Emerging",
+      "positives": [
+        "Validation against network limits before publishing.",
+        "Publish now or schedule.",
+        "Tools can be selected per server."
+      ],
+      "negatives": [
+        "Full tool list hosted off the product page.",
+        "Delete and insights not described."
+      ]
+    },
+    "meta-organic": {
+      "section": "Social publishing",
+      "readiness": "Research",
+      "grade": "D",
+      "position": "Reference",
+      "positives": [
+        "Official remote MCP servers exist for ads, developer tools and WhatsApp Business."
+      ],
+      "negatives": [
+        "No official MCP for organic Page or Instagram posts was found."
+      ]
+    },
+    "intercom": {
+      "section": "Community and social care",
+      "readiness": "Production",
+      "grade": "B",
+      "position": "Reference",
+      "positives": [
+        "Searches conversations and tickets with OAuth.",
+        "Writes and publishes Help Center articles.",
+        "Internal notes keep a human in the loop."
+      ],
+      "negatives": [
+        "Cannot send customer replies.",
+        "No Australian region support."
+      ]
+    },
+    "hootsuite-nest": {
+      "section": "Community and social care",
+      "readiness": "Test",
+      "grade": "B",
+      "position": "Reference",
+      "positives": [
+        "Covers the social inbox, not only publishing.",
+        "Assign, tag and resolve conversations."
+      ],
+      "negatives": [
+        "Replies limited to saved responses on the reviewed page.",
+        "No public tool list."
+      ]
+    },
+    "zendesk": {
+      "section": "Community and social care",
+      "readiness": "Research",
+      "grade": "D",
+      "position": "Reference",
+      "positives": [
+        "Well documented Support API for a custom route."
+      ],
+      "negatives": [
+        "No official MCP server verified for Support tickets."
+      ]
+    }
+  }
+}
