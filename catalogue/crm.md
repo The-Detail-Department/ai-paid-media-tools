@@ -32,7 +32,7 @@ Reviewed: 2026-12-08. Documentation reviewed.
 
 **Read:** Contacts, companies, deals, tickets, line items, products and their associations.
 
-**Write:** Contacts, companies, deals, tickets, leads, line items and products, within user permissions. Not applicable to CRM records.
+**Write:** Contacts, companies, deals, tickets, leads, line items and products, within user permissions.
 
 **Connection type:** native-app
 
@@ -81,7 +81,7 @@ Reviewed: 2026-12-08. Documentation reviewed.
 
 **Read:** Org data and queries the authenticated user can see.
 
-**Write:** Depends on the server enabled and the user's object permissions. Not applicable to CRM records.
+**Write:** Depends on the server enabled and the user's object permissions.
 
 **Connection type:** hosted-mcp
 
@@ -131,7 +131,7 @@ Reviewed: 2026-12-08. Documentation reviewed.
 
 **Read:** Records, modules and field schemas, including COQL queries.
 
-**Write:** Records in standard and custom modules through Data Operations. Not applicable to CRM records.
+**Write:** Records in standard and custom modules through Data Operations.
 
 **Connection type:** hosted-mcp
 
@@ -180,7 +180,7 @@ Reviewed: 2026-12-08. Documentation reviewed.
 
 **Read:** Records, lists, views, notes, tasks, meetings, calls and emails.
 
-**Write:** Records, notes, tasks, comments, lists and views. Not applicable to CRM records.
+**Write:** Records, notes, tasks, comments, lists and views.
 
 **Connection type:** hosted-mcp
 
@@ -566,7 +566,7 @@ Reviewed: 2026-12-08. Documentation reviewed.
 
 **Read:** No official MCP route for organic content was found.
 
-**Write:** No official MCP route for organic content was found. No official MCP route for organic content was found.
+**Write:** No official MCP route for organic content was found.
 
 **Connection type:** none-verified
 
@@ -703,7 +703,7 @@ Reviewed: 2026-12-08. Documentation reviewed.
 
 **Read:** No official MCP route verified.
 
-**Write:** No official MCP route verified. No official MCP route verified.
+**Write:** No official MCP route verified.
 
 **Connection type:** custom-api
 
